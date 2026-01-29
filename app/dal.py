@@ -41,7 +41,12 @@ def get_customers_by_credit_limit_range(cursor):
 """ 
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
+
 @db_handler
 def get_orders_with_null_comments(cursor):
     """Return orders that have null comments."""
@@ -51,7 +56,11 @@ def get_orders_with_null_comments(cursor):
 """
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
 
 @db_handler
 def get_first_5_customers(cursor):
@@ -65,7 +74,11 @@ limit 5
 """
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
 
 @db_handler
 def get_payments_total_and_average(cursor):
@@ -76,7 +89,11 @@ def get_payments_total_and_average(cursor):
 """
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
 @db_handler
 def get_employees_with_office_phone(cursor):
     """Return employees with their office phone numbers."""
@@ -86,7 +103,12 @@ def get_employees_with_office_phone(cursor):
 """
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
+
 @db_handler
 def get_customers_with_shipping_dates(cursor):
     """Return customers with their order shipping dates."""
@@ -97,7 +119,11 @@ def get_customers_with_shipping_dates(cursor):
 """
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
 
 @db_handler
 def get_customer_quantity_per_order(cursor):
@@ -111,7 +137,11 @@ def get_customer_quantity_per_order(cursor):
 """
     cursor.execute(query)
 
-    return cursor.fetchall()
+    rows = cursor.fetchall()        
+
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+
+    return json_rows
 
 @db_handler
 def get_customers_payments_by_lastname_pattern( cursor,pattern: str = "son"):
@@ -125,5 +155,9 @@ GROUP by customers.customerName , employee_name
 order by sum_p desc;
 """ 
     cursor.execute(query)
-
-    return cursor.fetchall()
+    
+    rows = cursor.fetchall()        
+    if rows:
+        json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in rows]
+        return json_rows
+    return []
