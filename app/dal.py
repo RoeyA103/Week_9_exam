@@ -2,6 +2,7 @@ from typing import List, Dict, Any
 from db import get_db_connection
 from functools import wraps
 from mysql.connector import Error
+import json
 
 def db_handler(func):
     @wraps(func)
@@ -41,7 +42,8 @@ def get_customers_by_credit_limit_range(cursor):
 """ 
     cursor.execute(query)
 
-    return cursor.fetchall()
+    res = cursor.fetchall()
+    return res
 @db_handler
 def get_orders_with_null_comments(cursor):
     """Return orders that have null comments."""

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+        tier: application
+    spec:
+      containers:
+      - name: api
+        image: roeyaverbuch/api_aql:v0.1
+        ports:
+        - containerPort: 8000
