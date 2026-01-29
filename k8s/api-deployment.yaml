@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: api
-        image: roeyaverbuch/api_aql:v0.1
+        image: roeyaverbuch/api_aql:v1
         ports:
         - containerPort: 8000
