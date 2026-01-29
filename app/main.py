@@ -9,6 +9,7 @@ init_database()
 def health_check():
     return {"status": "ok"}
 
+
 @app.get("/q1/customers-credit-limit-outliers")
 def customers_credit_limit_outliers():
     pass
