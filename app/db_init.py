@@ -32,6 +32,7 @@ def init_database():
             
             # Disable foreign key checks to allow dropping tables
             cursor.execute("SET FOREIGN_KEY_CHECKS = 0")
+
             
             # Read and execute the SQL file
             with open('/app/classicmodels.sql', 'r') as sql_file:

@@ -59,7 +59,7 @@ def get_first_5_customers(cursor):
     query = """
         SELECT customers.customerName , employees.lastName as e_lastname , employees.firstName as e_firstname 
 FROM customers
-join employees on employees.employeeNumber = customers.salesRepEmployeeNumber
+inner join employees on employees.employeeNumber = customers.salesRepEmployeeNumber
 order by e_lastname
 limit 5
 """
