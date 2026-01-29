@@ -43,7 +43,8 @@ def get_customers_by_credit_limit_range(cursor):
     cursor.execute(query)
 
     res = cursor.fetchall()
-    return res
+    json_rows = [dict(zip([key[0] for key in cursor.description], row)) for row in res]
+    return json_rows
 @db_handler
 def get_orders_with_null_comments(cursor):
     """Return orders that have null comments."""
